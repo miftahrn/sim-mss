@@ -126,29 +126,29 @@ Prioritas ditentukan berdasarkan **Risk Score** (`P × I`) dan **Business Impact
 
 ---
 
-## 6. Contoh Test Progress Report *(Simulasi / Estimasi)*
+## 6. Test Progress Report (Rekap Eksekusi Aktual — 22 Desember 2026)
 
-> **Label Transparansi:** Angka progres eksekusi menyeluruh di bawah ini merupakan **simulasi realistis akhir Minggu ke-3** (sesuai ketentuan Slide 7 PPT bahwa *monitoring report* boleh menggunakan data tiruan realistis) dan **dipisahkan** dari status verifikasi aktual Tugas 1.
+> **Catatan Sumber Data:** Angka di bawah ini adalah **rekap eksekusi nyata** dari Tugas 1 (`browser` + `PHP CLI` + `mysqli::prepare`/inspeksi statis untuk item integrasi).
 
-- **Periode Laporan:** Akhir Minggu 3 (Checkpoint Eksekusi)
-- **Lingkup:** **39 Test Case Terencana** (`10` Jadwal EP/BVA + `12` Member EP/BVA + `5` State Transition + `4` White-box + `8` Error Guessing).
+- **Lingkup:** **40 Test Case Terencana** (`10` Jadwal EP/BVA + `13` Member EP/BVA [`011` dipecah `011a`/`011b`] + `5` State Transition + `4` White-box + `8` Error Guessing).
 
-| Metrik | Nilai (Simulasi) | Rumus / Keterangan |
+| Metrik | Nilai (Aktual) | Rumus / Keterangan |
 |---|---:|---|
-| Total Test Case Terencana | **39** | Seluruh `TC-JDW`, `TC-MEM`, `TC-ST`, `TC-WB`, `TC-EG` |
-| Executed (Sudah Dijalankan) | **35** | — |
-| Not Executed (`Not Run`) | **4** | Tertunda menunggu perbaikan `DEF-01` & `DEF-02` |
-| Pass | **17** | Skenario valid & white-box logika dasar |
-| Fail | **16** | Gagal karena defect SQL, validasi belum ada, TZ, keamanan, UI |
-| Blocked | **2** | Terblokir oleh mismatch skema & file 404 |
-| **Execution Progress** | **89,74%** | `35 / 39 × 100%` |
-| **Pass Rate (terhadap Executed)** | **48,57%** | `17 / 35 × 100%` |
+| Total Test Case Terencana | **40** | Seluruh `TC-JDW`, `TC-MEM`, `TC-ST`, `TC-WB`, `TC-EG` |
+| Executed (Sudah Dieksekusi / Diverifikasi) | **40** | Seluruh TC memiliki hasil verifikasi |
+| Not Executed (`Not Run`) | **0** | — |
+| Pass | **18** | `TC-JDW`: 6 (`001,003–006,008`), `TC-MEM`: 5 (`001,003,004,010,011a`), `TC-ST`: 3 (`001–003`), `TC-WB`: 4 (`001–004`) |
+| Fail | **22** | `TC-JDW`: 4 (`002,007,009,010`), `TC-MEM`: 8 (`002,005–009,011b,012`), `TC-ST`: 2 (`004,005`), `TC-EG`: 8 (`001–008`) |
+| Blocked | **0** | — |
+| **Execution Progress** | **100,00%** | `40 / 40 × 100%` |
+| **Pass Rate (terhadap Executed)** | **45,00%** | `18 / 40 × 100%` |
 | **White-box Coverage (`getStatus()`)** | **100%** | Aktual terverifikasi via CLI (`8/8` stmt, `4/4` branch) |
 
-**Status terhadap Exit Criteria (checkpoint simulasi):**
-- Execution Progress `89,74%` → **Hampir tercapai** (target ≥ 90%).
+**Status terhadap Exit Criteria:**
+- Execution Progress `100,00%` → **Tercapai** (target ≥ 90%).
 - White-box Coverage `100%` → **Tercapai** (aktual).
-- Defect *Critical* terbuka = **8 defect** → **BELUM tercapai** (target = 0).
+- Pass Rate Prioritas Tinggi (P1) = `0%` → **BELUM tercapai** (target = 100%).
+- Defect *Critical* terbuka → **BELUM tercapai** (target = 0).
 
 ---
 
@@ -168,7 +168,7 @@ Pengujian berbasis risiko pada aplikasi **SIM-MSS** berhasil memetakan alur kerj
 | `DEF-05` | Tidak ada pengecekan role server-side pada handler tambah/edit/hapus jadwal | `jadwal.php:18-43` | **Critical** | Open |
 | `DEF-06..09` | Tidak ada validasi server/client untuk `level`, `jam_mulai < jam_selesai`, usia member (bukti data 13 hari di `members.id=5`), dan `no_hp` | `jadwal.php`, `member.php` | **Medium** | Open |
 | `DEF-10` | SQL Injection (`' OR '1'='1` → `Admin`) & password plaintext pada login | `login.php:9` | **Critical** | Open |
-| `DEF-11` | Output tanpa escaping (`htmlspecialchars`/`json_encode`) berisiko merusak JS & XSS | `member.php`, `jadwal.php` | **High** | Open |
+| `DEF-11` | Input petik tunggal (`UJI-O'Brien`) memicu *fatal error* SQL syntax (`member.php:16`) & risiko XSS | `member.php`, `jadwal.php` | **High** | Open |
 | `DEF-12` | `presensi.php` gagal insert (`tanggal_presensi` tidak ada, kurang `member_id`, `'Absen'` tidak ada di ENUM) | `presensi.php:47,57` | **Critical** | Open |
 | `DEF-13` | File `presensi_pribadi.php`, `laporan.php`, `proses_cetak_laporan.php` hilang (404) & `.topbar` menutupi `.mobile-header` | Sidebar / `dashboard.css` | **High / Medium** | Open |
 

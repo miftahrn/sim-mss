@@ -102,28 +102,29 @@ Dari hasil *reconnaissance* (lihat Lampiran Lembar Kerja A), dua fitur utama yan
 
 | TC ID | REQ | Fitur | Teknik | Preconditions | Test Data / Input | Langkah Uji | Expected Result | Actual Result | Status | Bukti / Catatan |
 |---|---|---|---|---|---|---|---|---|---|---|
-| `TC-JDW-001` | `REQ-01` | Jadwal | EP Valid | Login `Admin`/`Pelatih` | `level=3`, `nama_kelas=UJI-Kelas3`, `tanggal=2026-12-25`, `15:00–16:00` | Buka `jadwal.php` → Tambah Jadwal → isi → Simpan | Data tersimpan & tampil di tabel | *[Isi saat eksekusi browser]* | `Not Run` | — |
-| `TC-JDW-002` | `REQ-01` | Jadwal | BVA (bawah-1) | Login `Admin` | `level=0`, data lain valid | Tambah Jadwal → Simpan | Sistem menolak & menampilkan pesan validasi `level >= 1` | *[Cek di browser: tidak ada atribut `min`]* | `Not Run` | Kandidat Fail (`DEF-06`) |
-| `TC-JDW-003` | `REQ-01` | Jadwal | BVA (bawah) | Login `Admin` | `level=1`, data lain valid | Tambah Jadwal → Simpan | Data tersimpan (batas bawah valid) | *[Isi saat eksekusi browser]* | `Not Run` | — |
-| `TC-JDW-004` | `REQ-01` | Jadwal | BVA (bawah+1) | Login `Admin` | `level=2`, data lain valid | Tambah Jadwal → Simpan | Data tersimpan | *[Isi saat eksekusi browser]* | `Not Run` | — |
-| `TC-JDW-005` | `REQ-01` | Jadwal | BVA (atas-1) | Login `Admin` | `level=4`, data lain valid | Tambah Jadwal → Simpan | Data tersimpan | *[Isi saat eksekusi browser]* | `Not Run` | — |
-| `TC-JDW-006` | `REQ-01` | Jadwal | BVA (atas) | Login `Admin` | `level=5`, data lain valid | Tambah Jadwal → Simpan | Data tersimpan (batas atas valid) | *[Isi saat eksekusi browser]* | `Not Run` | — |
-| `TC-JDW-007` | `REQ-01` | Jadwal | BVA (atas+1) | Login `Admin` | `level=6`, data lain valid | Tambah Jadwal → Simpan | Sistem menolak & pesan validasi `level <= 5` | *[Cek di browser: tidak ada atribut `max`]* | `Not Run` | Kandidat Fail (`DEF-06`) |
-| `TC-JDW-008` | `REQ-01` | Jadwal | EP Invalid | Login `Admin` | `level=1.5`, data lain valid | Tambah Jadwal → Simpan | Ditolak browser/server (`step` bilangan bulat) | *[Isi saat eksekusi browser]* | `Not Run` | — |
-| `TC-JDW-009` | `REQ-02` | Jadwal | EP/BVA Invalid | Login `Admin` | `jam_mulai=15:00`, `jam_selesai=15:00` | Tambah Jadwal → Simpan | Sistem menolak karena durasi = 0 menit | *[Isi saat eksekusi browser]* | `Not Run` | Kandidat Fail (`DEF-07`) |
-| `TC-JDW-010` | `REQ-02` | Jadwal | EP Invalid | Login `Admin` | `jam_mulai=17:00`, `jam_selesai=16:00` | Tambah Jadwal → Simpan | Sistem menolak karena `jam_mulai > jam_selesai` | *[Isi saat eksekusi browser]* | `Not Run` | Kandidat Fail (`DEF-07`) |
-| `TC-MEM-001` | `REQ-07,08,09` | Member | EP Valid | Login `Admin` | Nama: `UJI-Siti Aisyah`, Tgl lahir: `2004-06-15` (22 th), Alamat: `Jl. Uji No. 1`, No HP: `081234567890` (12 digit), Tgl daftar: `2026-12-22`, Status: `Aktif` | Buka `member.php` → Tambah Member → Simpan | Data tersimpan & muncul di tabel | *[Isi saat eksekusi browser]* | `Not Run` | Data utama video demo |
-| `TC-MEM-002` | `REQ-07` | Member | BVA (usia 4 th) | Login `Admin` | Tgl lahir: `2022-12-23`, Tgl daftar: `2026-12-22` | Tambah Member → Simpan | Ditolak karena usia < 5 tahun | *[Isi saat eksekusi browser]* | `Not Run` | Kandidat Fail (`DEF-08`) |
-| `TC-MEM-003` | `REQ-07` | Member | BVA (usia 5 th) | Login `Admin` | Tgl lahir: `2021-12-22`, Tgl daftar: `2026-12-22` | Tambah Member → Simpan | Data tersimpan (batas bawah valid) | *[Isi saat eksekusi browser]* | `Not Run` | — |
-| `TC-MEM-004` | `REQ-07` | Member | BVA (usia 65 th) | Login `Admin` | Tgl lahir: `1961-12-22`, Tgl daftar: `2026-12-22` | Tambah Member → Simpan | Data tersimpan (batas atas valid) | *[Isi saat eksekusi browser]* | `Not Run` | — |
+| `TC-JDW-001` | `REQ-01` | Jadwal | EP Valid | Login `Admin`/`Pelatih` | `level=3`, `nama_kelas=UJI-Kelas3`, `tanggal=2026-12-25`, `15:00–16:00` | Buka `jadwal.php` → Tambah Jadwal → isi → Simpan | Data tersimpan & tampil di tabel | Tersimpan & tampil di tabel | **Pass** | — |
+| `TC-JDW-002` | `REQ-01` | Jadwal | BVA (bawah-1) | Login `Admin` | `level=0`, data lain valid | Tambah Jadwal → Simpan | Sistem menolak & menampilkan pesan validasi `level >= 1` | Tersimpan tanpa validasi | **Fail** | `DEF-06` |
+| `TC-JDW-003` | `REQ-01` | Jadwal | BVA (bawah) | Login `Admin` | `level=1`, data lain valid | Tambah Jadwal → Simpan | Data tersimpan (batas bawah valid) | Tersimpan | **Pass** | — |
+| `TC-JDW-004` | `REQ-01` | Jadwal | BVA (bawah+1) | Login `Admin` | `level=2`, data lain valid | Tambah Jadwal → Simpan | Data tersimpan | Tersimpan | **Pass** | — |
+| `TC-JDW-005` | `REQ-01` | Jadwal | BVA (atas-1) | Login `Admin` | `level=4`, data lain valid | Tambah Jadwal → Simpan | Data tersimpan | Tersimpan | **Pass** | — |
+| `TC-JDW-006` | `REQ-01` | Jadwal | BVA (atas) | Login `Admin` | `level=5`, data lain valid | Tambah Jadwal → Simpan | Data tersimpan (batas atas valid) | Tersimpan | **Pass** | — |
+| `TC-JDW-007` | `REQ-01` | Jadwal | BVA (atas+1) | Login `Admin` | `level=6`, data lain valid | Tambah Jadwal → Simpan | Sistem menolak & pesan validasi `level <= 5` | Tersimpan tanpa validasi | **Fail** | `DEF-06` |
+| `TC-JDW-008` | `REQ-01` | Jadwal | EP Invalid | Login `Admin` | `level=1.5`, data lain valid | Tambah Jadwal → Simpan | Ditolak browser/server (`step` bilangan bulat) | Ditolak browser: *"Masukkan nilai yang valid. Dua nilai valid terdekat adalah 1 dan 2."* | **Pass** | Validasi HTML5 bawaan |
+| `TC-JDW-009` | `REQ-02` | Jadwal | EP/BVA Invalid | Login `Admin` | `jam_mulai=15:00`, `jam_selesai=15:00` | Tambah Jadwal → Simpan | Sistem menolak karena durasi = 0 menit | Tersimpan tanpa validasi | **Fail** | `DEF-07` |
+| `TC-JDW-010` | `REQ-02` | Jadwal | EP Invalid | Login `Admin` | `jam_mulai=17:00`, `jam_selesai=16:00` | Tambah Jadwal → Simpan | Sistem menolak karena `jam_mulai > jam_selesai` | Tersimpan tanpa validasi | **Fail** | `DEF-07` |
+| `TC-MEM-001` | `REQ-07,08,09` | Member | EP Valid | Login `Admin` | Nama: `UJI-Siti Aisyah`, Tgl lahir: `2004-06-15` (22 th), Alamat: `Jl. Uji No. 1`, No HP: `081234567890` (12 digit), Tgl daftar: `2026-12-22`, Status: `Aktif` | Buka `member.php` → Tambah Member → Simpan | Data tersimpan & muncul di tabel | Tersimpan & muncul di tabel | **Pass** | Data utama video demo |
+| `TC-MEM-002` | `REQ-07` | Member | BVA (usia 4 th) | Login `Admin` | Tgl lahir: `2022-12-23`, Tgl daftar: `2026-12-22` | Tambah Member → Simpan | Ditolak karena usia < 5 tahun | Tersimpan tanpa validasi | **Fail** | `DEF-08` |
+| `TC-MEM-003` | `REQ-07` | Member | BVA (usia 5 th) | Login `Admin` | Tgl lahir: `2021-12-22`, Tgl daftar: `2026-12-22` | Tambah Member → Simpan | Data tersimpan (batas bawah valid) | Tersimpan | **Pass** | — |
+| `TC-MEM-004` | `REQ-07` | Member | BVA (usia 65 th) | Login `Admin` | Tgl lahir: `1961-12-22`, Tgl daftar: `2026-12-22` | Tambah Member → Simpan | Data tersimpan (batas atas valid) | Tersimpan | **Pass** | — |
 | `TC-MEM-005` | `REQ-07` | Member | EP Invalid | Data existing DB | `members.id=5` (`Budi`), `tanggal_lahir=2026-05-06`, `tanggal_daftar=2026-05-19` (**13 hari**) | Cek tabel `members` di phpMyAdmin / uji input `2026-12-10` | Ditolak karena usia < 5 tahun | **Data bayi usia 13 hari sudah lolos tersimpan di DB `sim_mss`** | **Fail** | `DEF-08` (Bukti DB `members.id=5`) |
-| `TC-MEM-006` | `REQ-07` | Member | BVA (usia 66 th) | Login `Admin` | Tgl lahir: `1960-12-22`, Tgl daftar: `2026-12-22` | Tambah Member → Simpan | Ditolak karena usia > 65 tahun | *[Isi saat eksekusi browser]* | `Not Run` | Kandidat Fail (`DEF-08`) |
-| `TC-MEM-007` | `REQ-07` | Member | EP Invalid | Login `Admin` | Tgl lahir: `2026-12-25`, Tgl daftar: `2026-12-22` | Tambah Member → Simpan | Ditolak karena `tanggal_lahir > tanggal_daftar` | *[Isi saat eksekusi browser]* | `Not Run` | Kandidat Fail (`DEF-08`) |
-| `TC-MEM-008` | `REQ-08` | Member | BVA (9 digit) | Login `Admin` | `no_hp=081234567` (9 digit) | Tambah Member → Simpan | Ditolak karena `< 10` digit | *[Isi saat eksekusi browser]* | `Not Run` | Kandidat Fail (`DEF-09`) |
-| `TC-MEM-009` | `REQ-08` | Member | EP Invalid | Login `Admin` | `no_hp=08123` (5 digit) | Tambah Member → Simpan | Ditolak karena `< 10` digit | *[Isi saat eksekusi browser]* | `Not Run` | Video demo |
-| `TC-MEM-010` | `REQ-08` | Member | BVA (10 digit) | Login `Admin` | `no_hp=0812345678` (10 digit) | Tambah Member → Simpan | Data tersimpan | *[Isi saat eksekusi browser]* | `Not Run` | — |
-| `TC-MEM-011` | `REQ-08` | Member | BVA (13 & 14 digit) | Login `Admin` | `0812345678901` (13) & `08123456789012` (14) | Tambah Member → Simpan | 13 digit diterima; 14 digit ditolak | *[Isi saat eksekusi browser]* | `Not Run` | — |
-| `TC-MEM-012` | `REQ-08` | Member | EP Invalid | Login `Admin` | `no_hp=0812abc6789` | Tambah Member → Simpan | Ditolak karena mengandung huruf | *[Isi saat eksekusi browser]* | `Not Run` | Kandidat Fail (`DEF-09`) |
+| `TC-MEM-006` | `REQ-07` | Member | BVA (usia 66 th) | Login `Admin` | Tgl lahir: `1960-12-22`, Tgl daftar: `2026-12-22` | Tambah Member → Simpan | Ditolak karena usia > 65 tahun | Tersimpan tanpa validasi | **Fail** | `DEF-08` |
+| `TC-MEM-007` | `REQ-07` | Member | EP Invalid | Login `Admin` | Tgl lahir: `2026-12-25`, Tgl daftar: `2026-12-22` | Tambah Member → Simpan | Ditolak karena `tanggal_lahir > tanggal_daftar` | Tersimpan tanpa validasi | **Fail** | `DEF-08` |
+| `TC-MEM-008` | `REQ-08` | Member | BVA (9 digit) | Login `Admin` | `no_hp=081234567` (9 digit) | Tambah Member → Simpan | Ditolak karena `< 10` digit | Tersimpan tanpa validasi | **Fail** | `DEF-09` |
+| `TC-MEM-009` | `REQ-08` | Member | EP Invalid | Login `Admin` | `no_hp=08123` (5 digit) | Tambah Member → Simpan | Ditolak karena `< 10` digit | Tersimpan tanpa validasi | **Fail** | `DEF-09` / Video demo |
+| `TC-MEM-010` | `REQ-08` | Member | BVA (10 digit) | Login `Admin` | `no_hp=0812345678` (10 digit) | Tambah Member → Simpan | Data tersimpan | Tersimpan | **Pass** | — |
+| `TC-MEM-011a` | `REQ-08` | Member | BVA (atas: 13 digit) | Login `Admin` | `no_hp=0812345678901` (13 digit) | Tambah Member → Simpan | Data tersimpan (batas atas valid) | Tersimpan | **Pass** | — |
+| `TC-MEM-011b` | `REQ-08` | Member | BVA (atas+1: 14 digit) | Login `Admin` | `no_hp=08123456789012` (14 digit) | Tambah Member → Simpan | Ditolak karena `> 13` digit | Tersimpan tanpa validasi | **Fail** | `DEF-09` |
+| `TC-MEM-012` | `REQ-08` | Member | EP Invalid | Login `Admin` | `no_hp=0812abc6789` | Tambah Member → Simpan | Ditolak karena mengandung huruf | Tersimpan tanpa validasi | **Fail** | `DEF-09` |
 
 ---
 
@@ -209,7 +210,7 @@ $$V(G) = P + 1 = 2 + 1 = 3$$
 
 ### 5.3 Pemetaan Jalur & Data Uji (Dijalankan via CLI `uas-ukpl/test_getstatus.php`)
 
-- **Runtime terverifikasi:** `PHP 8.2.4`, timezone `Europe/Berlin`, waktu acuan `2026-12-22 05:33:04` *(hasil eksekusi aktual `test_getstatus.php`)*.
+- **Runtime terverifikasi:** `PHP 8.2.4`, timezone `Europe/Berlin`, waktu acuan `2026-12-22 06:43:24` *(hasil eksekusi aktual `test_getstatus.php` oleh penguji)*.
 - **Daftar Statement (`8`):** `S1, S2, S3, S4, S5, S6, S7, S8`.
 - **Daftar Branch (`4`):** `B1 (D1=T)`, `B2 (D1=F)`, `B3 (D2=T)`, `B4 (D2=F)`.
 
@@ -235,12 +236,12 @@ Tabel berikut memuat **8 skenario Error Guessing** yang mencakup defect fungsion
 
 | TC ID | REQ | Dugaan Kesalahan (*Error Guessing*) | Input / Cara Uji | Expected Result | Actual Result (Verifikasi Nyata) | Status | ID Defect |
 |---|---|---|---|---|---|---|---|
-| `TC-EG-001` | `REQ-09` | Query `UPDATE` pada Edit Member memiliki kesalahan sintaks/kolom SQL | `member.php:27-35` — klik Edit → Update (diverifikasi dengan `mysqli::prepare`) | Data member berhasil diperbarui | **`PREPARE ERROR [1054]: Unknown column 'NULLB' in 'field list'`** (typo `user_id=NULLB,`) | **Fail** | `DEF-01` |
+| `TC-EG-001` | `REQ-09` | Query `UPDATE` pada Edit Member memiliki kesalahan sintaks/kolom SQL | `member.php:27-35` — klik Edit → Update di browser (dan terverifikasi `mysqli::prepare`) | Data member berhasil diperbarui | **Fatal error di browser:** `Unknown column 'NULLB' in 'field list'` (typo `user_id=NULLB,`) | **Fail** | `DEF-01` |
 | `TC-EG-002` | `REQ-05` | Nama kolom primary key di query `UPDATE`/`DELETE` `jadwal.php` tidak sesuai tabel `jadwal` | `jadwal.php:33,40` — verifikasi `mysqli::prepare` terhadap tabel `jadwal` | Baris berdasarkan `jadwal_id` berhasil diperbarui/dihapus | **`PREPARE ERROR [1054]: Unknown column 'id' in 'where clause'`** (PK asli: `jadwal_id`) | **Fail** | `DEF-02` |
 | `TC-EG-003` | `REQ-09` | Hitungan *Total Member* di `dashboard.php` tidak sinkron dengan tabel `members` | Bandingkan `SELECT COUNT(*) FROM users WHERE role='Member'` vs `SELECT COUNT(*) FROM members` | Jumlah sama (4 member) | Dashboard Admin menampilkan **2 Member** (`users`), padahal tabel `members` berisi **4** baris | **Fail** | `DEF-04` |
 | `TC-EG-004` | `REQ-04` | Handler CRUD `jadwal.php` tidak mengecek role di sisi server | Inspeksi `jadwal.php:18-43` (uji POST/GET sebagai role `Member`) | Server menolak (HTTP 403 / redirect) | Tidak ada pengecekan `$isAdminPelatih` di server; hanya tombol UI yang disembunyikan | **Fail** *(risiko dikonfirmasi statis; uji curl di browser opsional)* | `DEF-05` |
 | `TC-EG-005` | `REQ-10` | Input login rentan SQL Injection (*auth bypass*) | Cek read-only query pola `login.php:9` dengan `username = "' OR '1'='1"` | Login ditolak | Query `' OR '1'='1` mengembalikan **1 baris (`role: Admin`)** — autentikasi dapat dilewati | **Fail** | `DEF-10` |
-| `TC-EG-006` | `REQ-10` | Input dengan tanda petik tunggal (`'`) atau tag HTML merusak JS `editData(...)` & memicu XSS | Masukkan `nama_lengkap = "UJI-O'Brien"` di `member.php` atau `nama_kelas = "<script>alert(1)</script>"` di `jadwal.php` | Data tersimpan aman & tampil sebagai teks biasa | Nilai disisipkan mentah ke atribut HTML `onclick="editData('...')"` tanpa `htmlspecialchars()`/`json_encode()` | **Not Run** *(siap dibuktikan di browser)* | `DEF-11` |
+| `TC-EG-006` | `REQ-10` | Input dengan tanda petik tunggal (`'`) merusak query SQL & atribut JS `editData(...)` / risiko XSS | Masukkan `nama_lengkap = "UJI-O'Brien"` pada form Tambah Member di `member.php` | Data tersimpan aman & tampil sebagai teks biasa | **Fatal error saat INSERT (`member.php:16`):** `Uncaught mysqli_sql_exception: You have an error in your SQL syntax ... near 'Brien'` (terkonfirmasi langsung di browser!) | **Fail** | `DEF-11` |
 | `TC-EG-007` | *(Integrasi)* | Query `presensi.php` gagal karena nama kolom/ENUM tidak sesuai tabel `presensi` | `presensi.php:47,57` — verifikasi `mysqli::prepare` | Data presensi tersimpan | **`PREPARE ERROR [1054]: Unknown column 'tanggal_presensi' in 'field list'`** + tidak ada `member_id` (NOT NULL) + `'Absen'` tidak ada di ENUM | **Fail** | `DEF-12` |
 | `TC-EG-008` | *(Navigasi/UI)* | Tautan sidebar hilang (404) & header mobile tumpang tindih | Klik `Presensi Pribadi` (Member), `Cetak Laporan` (di `jadwal.php`), `Unduh PDF`, & resize viewport ≤ 991px | Semua tautan terbuka & header mobile rapi | File `presensi_pribadi.php`, `laporan.php`, `proses_cetak_laporan.php` tidak ada; `.topbar` (`z-index: 900`) menutupi `.mobile-header` | **Fail** | `DEF-13` |
 
@@ -252,16 +253,16 @@ Tabel berikut memuat **8 skenario Error Guessing** yang mencakup defect fungsion
 
 | Requirement | Fitur | Test Case Terkait | Jumlah TC | Status Terverifikasi |
 |---|---|---|---|---|
-| `REQ-01` | Jadwal | `TC-JDW-001` s.d. `TC-JDW-008` | 8 | `Not Run` (verifikasi browser) |
-| `REQ-02` | Jadwal | `TC-JDW-009`, `TC-JDW-010`, `TC-ST-004`, `TC-WB-004` | 4 | 1 Fail (`DEF-07`), 1 Pass (edge perilaku asli), 2 Not Run |
+| `REQ-01` | Jadwal | `TC-JDW-001` s.d. `TC-JDW-008` | 8 | 6 Pass (`001,003–006,008`), 2 Fail (`002,007` — `DEF-06`) |
+| `REQ-02` | Jadwal | `TC-JDW-009`, `TC-JDW-010`, `TC-ST-004`, `TC-WB-004` | 4 | 3 Fail (`DEF-07`), 1 Pass (edge perilaku asli `TC-WB-004`) |
 | `REQ-03` | Jadwal | `TC-ST-001` s.d. `TC-ST-005`, `TC-WB-001` s.d. `TC-WB-004` | 9 | 7 Pass (CLI), 1 Fail (`DEF-03`), 1 Fail (`DEF-07`) |
 | `REQ-04` | Jadwal | `TC-EG-004` | 1 | Fail (server-side role check kosong) |
 | `REQ-05` | Jadwal | `TC-EG-002` | 1 | Fail (`DEF-02`, Error `1054`) |
 | `REQ-06` | Member | *(cek akses halaman sebagai Member/Pelatih — lihat `member.php:5-8`)* | — | Diterapkan di kode (perlu verifikasi browser) |
-| `REQ-07` | Member | `TC-MEM-001` s.d. `TC-MEM-007` | 7 | 1 Fail (`DEF-08`, bukti DB `members.id=5`), 6 Not Run |
-| `REQ-08` | Member | `TC-MEM-001`, `TC-MEM-008` s.d. `TC-MEM-012` | 6 | `Not Run` (verifikasi browser) |
-| `REQ-09` | Member | `TC-MEM-001`, `TC-EG-001`, `TC-EG-003` | 3 | 2 Fail (`DEF-01`, `DEF-04`), 1 Not Run |
-| `REQ-10` | Keamanan | `TC-EG-005`, `TC-EG-006` | 2 | 1 Fail (`DEF-10`), 1 Not Run |
+| `REQ-07` | Member | `TC-MEM-001` s.d. `TC-MEM-007` | 7 | 3 Pass (`001,003,004`), 4 Fail (`002,005,006,007` — `DEF-08`) |
+| `REQ-08` | Member | `TC-MEM-001`, `TC-MEM-008` s.d. `TC-MEM-010`, `TC-MEM-011a`, `TC-MEM-011b`, `TC-MEM-012` | 7 | 3 Pass (`001,010,011a`), 4 Fail (`008,009,011b,012` — `DEF-09`) |
+| `REQ-09` | Member | `TC-MEM-001`, `TC-EG-001`, `TC-EG-003` | 3 | 1 Pass (`001`), 2 Fail (`DEF-01`, `DEF-04`) |
+| `REQ-10` | Keamanan | `TC-EG-005`, `TC-EG-006` | 2 | 2 Fail (`DEF-10`, `DEF-11`) |
 
 ### 7.2 Ringkasan Coverage Analisis
 - **EP Coverage (terdesain):** 14 partisi (7 pada Jadwal, 7 pada Member) — 100% partisi memiliki minimal 1 test case.
@@ -284,6 +285,6 @@ Tabel berikut memuat **8 skenario Error Guessing** yang mencakup defect fungsion
    - `DEF-13`: Halaman `presensi_pribadi.php`, `laporan.php`, `proses_cetak_laporan.php` hilang (404) dan header mobile tertutup `.topbar`.
 2. **Defect Validasi Data (Medium):**
    - `DEF-06`, `DEF-07`, `DEF-08`, `DEF-09`: Tidak adanya validasi `level`, `jam_mulai < jam_selesai`, usia member (terbukti ada data bayi 13 hari di `members.id=5`), dan panjang/format `no_hp`.
-   - `DEF-11`: Risiko error JS & XSS karena output tanpa escaping (`htmlspecialchars` / `json_encode`).
+   - `DEF-11`: Terbukti langsung di browser — input `UJI-O'Brien` menyebabkan *fatal error* SQL syntax (`member.php:16`) karena tidak memakai prepared statement, serta risiko error JS & XSS karena output tanpa escaping (`htmlspecialchars` / `json_encode`).
 3. **Ambiguitas Test Basis (Pelajaran dari ISTQB):**
    - Ketiadaan dokumen SRS/requirement tertulis dan file `.sql` di repositori membuat penguji harus mengekstrak aturan dari kode & database. Batas angka `level`, usia member, dan panjang `no_hp` seharusnya dikonfirmasi dengan pemilik produk (*stakeholder*) sejak tahap *Test Analysis* sebelum implementasi selesai.

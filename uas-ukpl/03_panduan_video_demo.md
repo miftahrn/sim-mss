@@ -87,14 +87,17 @@ Klik **Simpan**.
 
 ---
 
-### `[04:00 – 05:15]` Segmen 5 — Defect Kritis: Edit Member (`TC-EG-001` / `DEF-01`)
-**Layar:** Pada baris **`UJI-Siti Aisyah`**, klik tombol **Edit** → ubah Alamat menjadi `Jl. Uji Revisi No. 9` → klik **Update**.
-
-**Hasil aktual di layar:** Muncul fatal error PHP/MySQL `Unknown column 'NULLB' in 'field list'`.
+### `[04:00 – 05:25]` Segmen 5 — Defect Kritis: Edit Member (`TC-EG-001` / `DEF-01`) & SQL Injection/Petik (`TC-EG-006` / `DEF-11`)
+**Layar:**
+1. Pada baris **`UJI-Siti Aisyah`**, klik tombol **Edit** → ubah Alamat menjadi `Jl. Uji Revisi No. 9` → klik **Update**.
+   - **Hasil aktual:** Muncul fatal error PHP/MySQL `Unknown column 'NULLB' in 'field list'`.
+2. *(Opsional 15–20 detik — sangat kuat!)* Kembali ke **Member** → klik **➕ Tambah Member** → masukkan nama `UJI-O'Brien` (data lain dummy: alamat `Jl. Uji No. 3`, no HP `081234567890`) → klik **Simpan**.
+   - **Hasil aktual:** Muncul fatal error `You have an error in your SQL syntax ... near 'Brien'` pada `pages/member.php:16`!
 
 **Naskah lisan:**
-> "Sekarang saya masuk ke teknik **Error Guessing** untuk menguji fitur **Edit Member (`TC-EG-001`)**. Saya ubah alamat `UJI-Siti Aisyah` lalu klik Update... *expected result*-nya data terperbarui.
-> Dan lihat hasilnya: muncul **fatal error `Unknown column 'NULLB' in 'field list'`**. Karena saya buka juga source code di `pages/member.php` baris 28..." *(pindah sebentar ke VS Code, sorot baris `user_id=NULLB,`)* "...terlihat ada typo penulisan `NULLB` yang seharusnya `NULL`. Ini adalah defect **Critical (`DEF-01`)** karena melumpuhkan fitur Edit Member sepenuhnya."
+> "Sekarang saya masuk ke teknik **Error Guessing**. Pertama, saya uji fitur **Edit Member (`TC-EG-001`)**. Saya ubah alamat `UJI-Siti Aisyah` lalu klik Update... *expected result*-nya data terperbarui.
+> Dan lihat hasilnya: muncul **fatal error `Unknown column 'NULLB' in 'field list'`**. Karena saya buka juga source code di `pages/member.php` baris 28..." *(pindah sebentar ke VS Code, sorot baris `user_id=NULLB,`)* "...terlihat ada typo penulisan `NULLB` yang seharusnya `NULL`. Ini defect **Critical (`DEF-01`)**.
+> Selain itu, saat saya uji input dengan tanda petik tunggal seperti `UJI-O'Brien` (`TC-EG-006`), aplikasi langsung *crash* dengan error SQL syntax di `pages/member.php:16` karena query belum memakai *prepared statement* (`DEF-11`)."
 
 ---
 
@@ -116,7 +119,7 @@ Klik **Simpan**.
 **Layar:** Kembali ke tabel Ringkasan / Dashboard.
 
 **Naskah lisan:**
-> "Sebagai kesimpulan: dari demonstrasi tadi, skenario valid tambah member **PASS**, sedangkan skenario validasi usia/nomor HP **FAIL**, Edit Member **FAIL** (`DEF-01: NULLB`), sinkronisasi Total Member di Dashboard **FAIL** (`DEF-04`), serta Edit/Hapus Jadwal **FAIL** (`DEF-02: id vs jadwal_id`).
+> "Sebagai kesimpulan: dari demonstrasi tadi, skenario valid tambah member **PASS**, sedangkan skenario validasi usia/nomor HP **FAIL**, Edit Member **FAIL** (`DEF-01: NULLB`), input tanda petik `UJI-O'Brien` **FAIL** (`DEF-11: SQL syntax error`), sinkronisasi Total Member di Dashboard **FAIL** (`DEF-04`), serta Edit/Hapus Jadwal **FAIL** (`DEF-02: id vs jadwal_id`).
 > Oleh karena masih terdapat beberapa defect **Critical** yang terbuka, rekomendasi kami pada Tugas 2 adalah **Tunda Rilis (*Delay Release*)** sampai perbaikan selesai dan dilakukan *regression testing*.
 > Terima kasih atas perhatiannya, wassalamu'alaikum."
 
